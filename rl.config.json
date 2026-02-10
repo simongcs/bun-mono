@@ -1,0 +1,60 @@
+{
+	"defaultTool": "opencode",
+	"maxIterations": 50,
+	"progressMode": "github",
+	"tools": {
+		"claude-code": {
+			"command": "claude",
+			"model": "claude-sonnet-4.5",
+			"template": "claude --model {model} --allowedTools Edit,Write,Bash,Read,Glob,Grep --print < {promptFile}"
+		},
+		"opencode": {
+			"command": "opencode",
+			"model": "claude-opus-4.6",
+			"template": "opencode run --model {model} < {promptFile}"
+		},
+		"cursor": {
+			"command": "agent",
+			"model": "composer-1",
+			"template": "agent -f --model {model} -p \"$(cat {promptFile})\""
+		},
+		"codex": {
+			"command": "codex",
+			"model": "gpt-5.1-codex-mini",
+			"template": "codex -m {model} exec --skip-git-repo-check --full-auto \"$(cat {promptFile})\""
+		}
+	},
+	"stopConditions": {
+		"maxIterations": true,
+		"outputPattern": {
+			"enabled": false,
+			"pattern": "## COMPLETE"
+		},
+		"hook": {
+			"enabled": false
+		}
+	},
+	"hooks": {
+		"preIteration": null,
+		"postIteration": null,
+		"onError": null,
+		"onComplete": null
+	},
+	"errorHandling": {
+		"strategy": "retry-once",
+		"maxRetries": 1
+	},
+	"git": {
+		"autoCommit": true,
+		"commitStrategy": "per-iteration",
+		"commitMessageTemplate": "rl: iteration {iteration} - {sessionName}"
+	},
+	"session": {
+		"progressVerbosity": "standard"
+	},
+	"github": {
+		"includeContextFromClosed": true,
+		"maxContextIssues": 10
+	},
+	"models": {}
+}
